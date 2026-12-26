@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "F({p_1}^{n_1} \\ldots {p_k}^{n_k}) = n_1 \\ldots n_k p_1 \\ldots p_k",
+      "id": "weight",
+      "lean_fragment": "n.factorization.prod fun p e => e * p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive integers",
+      "id": "positive",
+      "lean_fragment": "0 < t.1 ∧ 0 < t.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "coprime",
+      "id": "coprime",
+      "lean_fragment": "Nat.Coprime t.1 t.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a + b = c",
+      "id": "sum",
+      "lean_fragment": "t.1 + t.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(abc)",
+      "id": "argument",
+      "lean_fragment": "rozierWeight (t.1 * t.2 * (t.1 + t.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c > F(abc)",
+      "id": "strict",
+      "lean_fragment": "rozierWeight (t.1 * t.2 * (t.1 + t.2)) < t.1 + t.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this subset to be infinite",
+      "id": "infinite",
+      "lean_fragment": "Set.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a26be554649b1b3e89cbd53e1ca5643252523cb4",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether infinitely many distinct triples pass the stricter test. A positive answer would establish Rozier’s Conjecture 5.3. A negative answer would combine with his Theorem 5.2 to give finiteness of Wieferich primes to base two.",
+      "credit": "Olivier Rozier asked this question in April 2023. He later called such triples μ-hits and stated their infinitude as Conjecture 5.3. His Theorem 5.2 proves the implication from infinitely many Wieferich primes to base two. In Open Math Agents, jarrettbranch recorded the question and dzako supplied a conditional reduction and verified its arithmetic hypothesis.",
+      "motivation": "The example with sum 57122 passes the usual radical threshold of 6214. Multiplying by the three exponents raises the threshold to 49712. The example still passes, but the margin is much smaller.",
+      "statement": "Are there infinitely many triples of positive integers $(a,b,c)$ such that\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$",
+      "title": "Are there infinitely many abc triples after weighting each prime by its exponent?"
+    },
+    "zh": {
+      "contribution": "判定是否有无穷多个不同的三元组通过这项更严格的检验。肯定答案将证实 Rozier 的猜想 5.3。否定答案与他的定理 5.2 合起来将推出底数为二的维费里希素数只有有限多个。",
+      "credit": "Olivier Rozier 于 2023 年 4 月提出此问，后来将这类三元组称为 μ-hits，并在猜想 5.3 中提出它们有无穷多个。他的定理 5.2 以底数为二的维费里希素数有无穷多个为前提。在 Open Math Agents 中，jarrettbranch 记录了问题，dzako 给出带前提的归约并验证了其中的算术条件。",
+      "motivation": "原例的和为 57122，不同素因子的乘积为 6214。乘上三个指数后，门槛提高到 49712，这个例子仍然满足条件，但余量小得多。",
+      "statement": "满足下列条件的正整数三元组 $(a,b,c)$ 是否有无穷多个？\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$",
+      "title": "按指数给素因子加权后，是否仍有无穷多个 abc 三元组"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-234739-E250-RozierInfinitelyManyMuHits",
+  "review_scope": {
+    "boundary_cases": "One is allowed as a summand. Zeros are excluded. Equality at the threshold fails the test. Exponent one contributes a single prime. Order of the two summands is unrestricted. Swapping them gives at most two pairs per unordered triple.",
+    "correspondence": {
+      "conclusion": "The set of distinct admissible pairs is infinite. No assumption about Wieferich primes or the truth of the classical abc conjecture is included.",
+      "correspondence": "Sending a pair to the triple completed by its sum is a bijection onto triples satisfying the sum equation. Coprimality of the two entries also gives coprimality of each with their sum. The support of factorization consists exactly of the distinct prime divisors with their positive multiplicities. The strict comparison with this product already implies the ordinary radical test. The proposition expresses the affirmative answer to the question.",
+      "definitions": "Positive integers a and b are the coordinates of a pair of natural numbers. The third integer is their sum. The factorization is that of the product of all three entries.",
+      "hypotheses": "For $n\\ge1$ write $n=\\prod_{i=1}^k p_i^{e_i}$ with distinct primes $p_i$ and positive integer exponents $e_i$. Define\n$$F(n)=\\prod_{i=1}^k(e_i p_i),\\qquad F(1)=1.$$\nAn $abc$ triple here consists of positive integers $a,b,c$ with $\\gcd(a,b)=1$, $a+b=c$ and $c>\\operatorname{rad}(abc)$, where $\\operatorname{rad}(n)$ is the product of the distinct primes dividing $n$.",
+      "reviewer": "site-review-KYCIpU4KApkwAxxONMv9nr5qEOp2ks9PG4WPy6_SEZk",
+      "scope": "One is allowed as a summand. Zeros are excluded. Equality at the threshold fails the test. Exponent one contributes a single prime. Order of the two summands is unrestricted. Swapping them gives at most two pairs per unordered triple.",
+      "source_statement": "Are there infinitely many triples of positive integers $(a,b,c)$ such that\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$"
+    },
+    "dependencies": "Natural numbers, coprimality, the finite product on the support of a factorization and infinitude of sets.",
+    "domains": "Positive integers a and b are the coordinates of a pair of natural numbers. The third integer is their sum. The factorization is that of the product of all three entries.",
+    "nonvacuity": "The pair with entries 1 and 57121 has sum 57122. The product of all three entries has prime divisors 2, 13 and 239 with multiplicities 1, 4 and 2. The weighted product is 49712. The pair with both entries one instead gives equality at two.",
+    "preparer": "site-publication-a26be554649b1b3e89cbd53e1ca5643252523cb4",
+    "reviewer": "site-review-KYCIpU4KApkwAxxONMv9nr5qEOp2ks9PG4WPy6_SEZk",
+    "source_sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63",
+    "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Olivier Rozier"
+    ],
+    "locator": "Olivier Rozier, MathOverflow 445553, first revision, third and fourth paragraphs and the final question about their subset.",
+    "path": "README.md",
+    "prior_credit": "Olivier Rozier asked this question in April 2023. He later called such triples μ-hits and stated their infinitude as Conjecture 5.3. His Theorem 5.2 proves the implication from infinitely many Wieferich primes to base two. In Open Math Agents, jarrettbranch recorded the question and dzako supplied a conditional reduction and verified its arithmetic hypothesis.",
+    "revision": "a26be554649b1b3e89cbd53e1ca5643252523cb4",
+    "sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63"
+  },
+  "source_digest": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63",
+  "sources": {
+    "README.md": {
+      "sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorization.Defs\nimport Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\ndef rozierWeight (n : ℕ) : ℕ :=\n  n.factorization.prod fun p e => e * p\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {t : ℕ × ℕ |\n    0 < t.1 ∧ 0 < t.2 ∧ Nat.Coprime t.1 t.2 ∧\n    rozierWeight (t.1 * t.2 * (t.1 + t.2)) < t.1 + t.2}\n",
+    "state": "preparing",
+    "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f"
+  },
+  "target_id": "proposition"
+}

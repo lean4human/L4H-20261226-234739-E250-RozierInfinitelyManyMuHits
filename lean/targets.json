@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f",
-      "source": {
-        "revision": "a26be554649b1b3e89cbd53e1ca5643252523cb4",
-        "path": "README.md",
-        "sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63",
-        "authors": [
-          "Olivier Rozier"
-        ],
-        "locator": "Olivier Rozier, MathOverflow 445553, first revision, third and fourth paragraphs and the final question about their subset.",
-        "prior_credit": "Olivier Rozier asked this question in April 2023. He later called such triples μ-hits and stated their infinitude as Conjecture 5.3. His Theorem 5.2 proves the implication from infinitely many Wieferich primes to base two. In Open Math Agents, jarrettbranch recorded the question and dzako supplied a conditional reduction and verified its arithmetic hypothesis."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many triples of positive integers $(a,b,c)$ such that\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$",
@@ -35,7 +23,43 @@
           "title": "按指数给素因子加权后，是否仍有无穷多个 abc 三元组",
           "value": "判定是否有无穷多个不同的三元组通过这项更严格的检验。肯定答案将证实 Rozier 的猜想 5.3。否定答案与他的定理 5.2 合起来将推出底数为二的维费里希素数只有有限多个。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One is allowed as a summand. Zeros are excluded. Equality at the threshold fails the test. Exponent one contributes a single prime. Order of the two summands is unrestricted. Swapping them gives at most two pairs per unordered triple.",
+        "correspondence": {
+          "conclusion": "The set of distinct admissible pairs is infinite. No assumption about Wieferich primes or the truth of the classical abc conjecture is included.",
+          "correspondence": "Sending a pair to the triple completed by its sum is a bijection onto triples satisfying the sum equation. Coprimality of the two entries also gives coprimality of each with their sum. The support of factorization consists exactly of the distinct prime divisors with their positive multiplicities. The strict comparison with this product already implies the ordinary radical test. The proposition expresses the affirmative answer to the question.",
+          "definitions": "Positive integers a and b are the coordinates of a pair of natural numbers. The third integer is their sum. The factorization is that of the product of all three entries.",
+          "hypotheses": "For $n\\ge1$ write $n=\\prod_{i=1}^k p_i^{e_i}$ with distinct primes $p_i$ and positive integer exponents $e_i$. Define\n$$F(n)=\\prod_{i=1}^k(e_i p_i),\\qquad F(1)=1.$$\nAn $abc$ triple here consists of positive integers $a,b,c$ with $\\gcd(a,b)=1$, $a+b=c$ and $c>\\operatorname{rad}(abc)$, where $\\operatorname{rad}(n)$ is the product of the distinct primes dividing $n$.",
+          "reviewer": "site-review-KYCIpU4KApkwAxxONMv9nr5qEOp2ks9PG4WPy6_SEZk",
+          "scope": "One is allowed as a summand. Zeros are excluded. Equality at the threshold fails the test. Exponent one contributes a single prime. Order of the two summands is unrestricted. Swapping them gives at most two pairs per unordered triple.",
+          "source_statement": "Are there infinitely many triples of positive integers $(a,b,c)$ such that\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$"
+        },
+        "dependencies": "Natural numbers, coprimality, the finite product on the support of a factorization and infinitude of sets.",
+        "domains": "Positive integers a and b are the coordinates of a pair of natural numbers. The third integer is their sum. The factorization is that of the product of all three entries.",
+        "evidence": {
+          "audit_sha256": "774704eff4dd9c21a43e3aba5df03730e1887f6d34bd1cea9e41cf5107d14fd3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88549a95c755a13d7d0b38b9ac0d20fc01eeab9284958f0e8156adadc2e0ede4"
+        },
+        "nonvacuity": "The pair with entries 1 and 57121 has sum 57122. The product of all three entries has prime divisors 2, 13 and 239 with multiplicities 1, 4 and 2. The weighted product is 49712. The pair with both entries one instead gives equality at two.",
+        "preparer": "site-publication-a26be554649b1b3e89cbd53e1ca5643252523cb4",
+        "reviewer": "site-review-KYCIpU4KApkwAxxONMv9nr5qEOp2ks9PG4WPy6_SEZk",
+        "source_sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63",
+        "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f"
+      },
+      "source": {
+        "authors": [
+          "Olivier Rozier"
+        ],
+        "locator": "Olivier Rozier, MathOverflow 445553, first revision, third and fourth paragraphs and the final question about their subset.",
+        "path": "README.md",
+        "prior_credit": "Olivier Rozier asked this question in April 2023. He later called such triples μ-hits and stated their infinitude as Conjecture 5.3. His Theorem 5.2 proves the implication from infinitely many Wieferich primes to base two. In Open Math Agents, jarrettbranch recorded the question and dzako supplied a conditional reduction and verified its arithmetic hypothesis.",
+        "revision": "a26be554649b1b3e89cbd53e1ca5643252523cb4",
+        "sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63"
+      },
+      "state": "ready",
+      "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f"
     }
   }
 }

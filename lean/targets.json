@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-234739-E250-RozierInfinitelyManyMuHits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "42cc829083c589424fcdf6557baffaee8fb491b2668ea719e327e3f9a7a0876f",
+      "source": {
+        "revision": "a26be554649b1b3e89cbd53e1ca5643252523cb4",
+        "path": "README.md",
+        "sha256": "6177f743c12b57b5380d78f14d883c6f5538959b4e514f2b9c622c77434fba63",
+        "authors": [
+          "Olivier Rozier"
+        ],
+        "locator": "Olivier Rozier, MathOverflow 445553, first revision, third and fourth paragraphs and the final question about their subset.",
+        "prior_credit": "Olivier Rozier asked this question in April 2023. He later called such triples μ-hits and stated their infinitude as Conjecture 5.3. His Theorem 5.2 proves the implication from infinitely many Wieferich primes to base two. In Open Math Agents, jarrettbranch recorded the question and dzako supplied a conditional reduction and verified its arithmetic hypothesis."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many triples of positive integers $(a,b,c)$ such that\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$",
+          "title": "Are there infinitely many abc triples after weighting each prime by its exponent?",
+          "value": "Decide whether infinitely many distinct triples pass the stricter test. A positive answer would establish Rozier’s Conjecture 5.3. A negative answer would combine with his Theorem 5.2 to give finiteness of Wieferich primes to base two."
+        },
+        "zh": {
+          "statement": "满足下列条件的正整数三元组 $(a,b,c)$ 是否有无穷多个？\n$$\\gcd(a,b)=1,\\qquad a+b=c,\\qquad F(abc)<c\\,?$$",
+          "title": "按指数给素因子加权后，是否仍有无穷多个 abc 三元组",
+          "value": "判定是否有无穷多个不同的三元组通过这项更严格的检验。肯定答案将证实 Rozier 的猜想 5.3。否定答案与他的定理 5.2 合起来将推出底数为二的维费里希素数只有有限多个。"
+        }
+      }
+    }
+  }
 }
